@@ -1,0 +1,17 @@
+{
+  "name": "PixelKit Image Utility Studio",
+  "short_name": "PixelKit",
+  "description": "Private, browser-based image tools.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#080d0e",
+  "theme_color": "#080d0e",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
