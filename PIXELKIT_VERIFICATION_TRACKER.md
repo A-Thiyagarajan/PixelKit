@@ -63,11 +63,11 @@ Final suite: **55 passed, 0 failed, 0 skipped**: 18 test cases across Chromium, 
 | AVIF | PARTIAL | Added valid 640×480 CC0 fixture. Upload, preview/metadata and conversion to WebP passed in Chromium and Firefox. WebKit build showed a handled decode error for this fixture; that engine path is unsupported in the tested environment. |
 | Visual edge cases | PASS (tested cases) | Sampled watermark top/middle/bottom, meme top/bottom caption regions, transparent rounded-PNG edge/center alpha, rotation 0° and ±180°, 9:16 and 16:9 crop outputs, and all four social preset dimensions. This is focused automated visual-data verification, not exhaustive human review of every value. |
 | Automated accessibility | PASS | axe WCAG 2.1 A/AA home in both themes and compressor in Chromium, Firefox, WebKit. |
-| SEO metadata | PARTIAL / BLOCKED | Title, description, favicon, manifest, Open Graph, canonical, robots, sitemap, and custom 404 exist. Final URL was requested but has not been supplied; `YOUR_PRODUCTION_DOMAIN` placeholders remain. |
-| GitHub Pages base and routing | PARTIAL / BLOCKED | Static `/PixelKit/` simulation passed. Commit `1599065` was pushed; [Actions run #1](https://github.com/A-Thiyagarajan/PixelKit/actions/runs/51540330700) built successfully but deploy failed. GitHub Pages API returned 404, indicating Pages/source setup is needed. No live deployment confirmed. |
-| Production assets | PASS | Main JS 292.48 kB / 89.13 kB gzip; CSS 48.02 kB / 9.78 kB gzip; lazy JSZip chunk 95.85 kB / 28.45 kB gzip. Hero image is 179,084-byte WebP. No localhost/loopback in built JS/CSS. |
+| SEO metadata | PASS for GitHub Pages | Canonical and Open Graph URLs, `robots.txt`, and `sitemap.xml` use the verified deployed URL `https://a-thiyagarajan.github.io/PixelKit/`. No custom domain is configured. |
+| GitHub Pages base and routing | PASS | [Actions run #3](https://github.com/A-Thiyagarajan/PixelKit/actions/runs/51541241327) deployed successfully at commit `4aa2370`. The deployment environment URL is `https://a-thiyagarajan.github.io/PixelKit/`; HTTP GET returned 200. |
+| Production assets | PASS | Final build: main JS 292.48 kB / 89.13 kB gzip; CSS 48.07 kB / 9.80 kB gzip; lazy JSZip chunk 95.85 kB / 28.45 kB gzip. Hero image is 179,084-byte WebP. No localhost/loopback in built JS/CSS. |
 | Performance and memory | PARTIAL | 1.2–28.8 MB images processed in each engine; 757–7,711 ms depending on size/browser. No browser memory instrumentation or production Core Web Vitals. |
-| Build and security | PASS | Final Pages-configured production build passed (JS 292.48 kB / 89.13 kB gzip; CSS 48.04 kB / 9.79 kB gzip; lazy JSZip 95.85 kB / 28.45 kB gzip); final `npm audit` found 0 vulnerabilities. |
+| Build and security | PASS | Final Pages-configured production build passed (JS 292.48 kB / 89.13 kB gzip; CSS 48.07 kB / 9.80 kB gzip; lazy JSZip 95.85 kB / 28.45 kB gzip); final `npm audit` found 0 vulnerabilities. |
 
 ### Deployment configuration
 
@@ -77,4 +77,4 @@ Final suite: **55 passed, 0 failed, 0 skipped**: 18 test cases across Chromium, 
 
 Exact Git commands, deployment checks, limitations, and release assessment are in the Phase 3 section of [PIXELKIT_AUDIT_REPORT.md](./PIXELKIT_AUDIT_REPORT.md).
 
-**Release assessment: NOT READY for public release** while Pages is unconfigured and the production URL is missing. Firefox WebP, final regression, visual checks, build, and audit passed with the noted Firefox profile condition and WebKit AVIF limitation. A push was made, but no successful deployment is confirmed.
+**Release assessment: DEPLOYED.** GitHub Pages run #3 succeeded and the published home page returns HTTP 200. SEO URLs are aligned to the verified GitHub Pages URL. Firefox WebP, final regression, visual checks, build, and audit passed with the noted Firefox profile condition; AVIF remains unsupported by the tested WebKit build.

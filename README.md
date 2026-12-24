@@ -21,7 +21,7 @@ Create a production build with `npm run build` and inspect it with `npm run prev
 
 ## Deployment
 
-The included GitHub Actions workflow builds and publishes `dist` to GitHub Pages. In Actions, Vite uses the repository project path; local development and preview use `/`. Enable GitHub Pages with **GitHub Actions** as the source in repository settings. Replace `YOUR_PRODUCTION_DOMAIN` in the canonical, Open Graph, robots, and sitemap metadata before asking search engines to index the site.
+The included GitHub Actions workflow builds and publishes `dist` to GitHub Pages at https://a-thiyagarajan.github.io/PixelKit/. In Actions, Vite uses the repository project path; local development and preview use `/`. GitHub Pages must use **GitHub Actions** as the source in repository settings.
 
 ## Privacy and limitations
 

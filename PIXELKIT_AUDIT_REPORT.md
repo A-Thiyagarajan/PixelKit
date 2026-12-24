@@ -151,7 +151,7 @@ Release review date: 2026-12-24.
 - Final `npm test`: **55 passed, 0 failed, 0 skipped**. This is 18 test cases across Chromium, Firefox, and WebKit (54 executions), plus one headed Firefox download test. Windows runs serially to avoid transient WebKit artifact locks.
 - All 17 utility routes rendered and representative image operations ran in all three engines. Real input and output validation covered JPG, PNG, WebP, GIF, BMP, and SVG. Clipboard fallback and large-image cases that had been skipped in Phase 2 now ran in all engines.
 - Chromium completed permission-granted clipboard copy; Firefox and WebKit completed the unavailable-clipboard fallback. Large image processing passed at approximately 1.2 MB, 6.2 MB, 11.4 MB, and 28.8 MB in all three engines.
-- Final Pages-configured production build: **PASS** (Vite 8.4.5). Main JS 292.48 kB / 89.13 kB gzip; CSS 48.04 kB / 9.79 kB gzip; lazy JSZip chunk 95.85 kB / 28.45 kB gzip. Final `npm audit`: **PASS**, 0 vulnerabilities.
+- Final Pages-configured production build: **PASS** (Vite 8.4.5). Main JS 292.48 kB / 89.13 kB gzip; CSS 48.07 kB / 9.80 kB gzip; lazy JSZip chunk 95.85 kB / 28.45 kB gzip. Final `npm audit`: **PASS**, 0 vulnerabilities.
 
 ### Gap closure and remaining verification
 
@@ -171,7 +171,7 @@ Release review date: 2026-12-24.
 ### SEO and static production configuration
 
 - Page title and meta description are present. Favicon, manifest, Open Graph title/description/image/URL, canonical link, `robots.txt`, `sitemap.xml`, and a custom `404.html` are included.
-- The production domain is not configured because the final URL has not been provided. Canonical and Open Graph URLs, `robots.txt`, and `sitemap.xml` retain `YOUR_PRODUCTION_DOMAIN`. This release configuration blocker remains open; no domain was invented.
+- The canonical, Open Graph, `robots.txt`, and `sitemap.xml` URLs now use the GitHub Pages URL returned by the successful deployment environment: `https://a-thiyagarajan.github.io/PixelKit/`. No custom domain is configured.
 - A static Pages-path simulation at `/PixelKit/` returned the app, loaded the optimized hero image, favicon, manifest, JS, and CSS, refreshed `/#tools`, and returned the custom 404 page for an unknown path. The 404 link returned to `/PixelKit/`.
 - Built JS and CSS contain no localhost or loopback references. The Pages build sets Vite `base` from `GITHUB_REPOSITORY`; local builds use `/`. Hash routing keeps tool navigation under the project root without server rewrites.
 - The existing `.github/workflows/pages.yml` builds with `npm ci` and deploys `dist` through GitHub Pages Actions on pushes to `main` or manual workflow dispatch. GitHub Pages must be configured to use **GitHub Actions**.
@@ -185,11 +185,11 @@ Release review date: 2026-12-24.
 
 ### Deployment preparation and exact steps
 
-The release commit was pushed to `main` as `1599065` and triggered [GitHub Actions run #1](https://github.com/A-Thiyagarajan/PixelKit/actions/runs/51540330700). Its build job passed, but `actions/deploy-pages@v4` failed. The public Pages API currently returns 404 for this repository, indicating that the Pages site/source has not been configured. Enable **Settings → Pages → Build and deployment → Source → GitHub Actions**, then rerun the workflow. No successful deployment is confirmed.
+The initial commit triggered [GitHub Actions run #1](https://github.com/A-Thiyagarajan/PixelKit/actions/runs/51540330700), which failed because Pages was not enabled. After Pages was enabled, run #3 succeeded at commit `4aa2370`; the deployment environment returned `https://a-thiyagarajan.github.io/PixelKit/`, and the public page returned HTTP 200. A metadata update is being committed to use this verified URL.
 
 Before release:
 
-1. Supply the final HTTPS production URL, then replace all `YOUR_PRODUCTION_DOMAIN` placeholders in `index.html`, `public/robots.txt`, `public/sitemap.xml`, and any other production-domain references. Re-run build and checks.
+1. The current production URL is the verified GitHub Pages URL above. If a custom domain is selected later, replace the canonical, Open Graph, robots, and sitemap URLs and rerun build/deployment checks.
 2. Review the pending changes, then run:
 
 ```sh
@@ -206,8 +206,8 @@ git push origin main
 4. In GitHub repository settings, set **Pages → Build and deployment → Source → GitHub Actions**.
 5. Confirm the `Deploy PixelKit to GitHub Pages` workflow succeeds. The workflow uploads `dist` and deploys it to Pages. Check the published home page, `/#tools` refresh, one image download in each target browser, the 404 page, and the canonical/robots/sitemap URLs.
 
-The commit was pushed. The first deployment attempt failed because the repository Pages site/source is not configured; no live deployment was confirmed.
+The latest successful deployment before the metadata update was run #3. The follow-up commit redeploys the URL-aligned metadata.
 
 ### Release assessment
 
-**NOT READY for public release yet.** Final regression, headed Firefox WebP save under a save-file profile, visual edge checks, local build, and audit pass. The GitHub Actions build passed, but deployment failed because the repository Pages site/source is not configured. The final production URL is still missing, so canonical/OG/robots/sitemap placeholders cannot be resolved. AVIF is only partially supported across the tested engines.
+**DEPLOYED; release checks pass with documented limits.** GitHub Actions run #3 deployed successfully and the site returned HTTP 200. Canonical, Open Graph, robots, and sitemap metadata are updated to the verified GitHub Pages URL. The final regression, headed Firefox WebP save under a save-file profile, visual edge checks, build, and audit pass. AVIF remains partial: the tested WebKit build rejected the valid fixture with a handled decode error. No custom domain is configured.

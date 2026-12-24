@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 
 # Replace the placeholder once the production domain is configured.
-Sitemap: https://YOUR_PRODUCTION_DOMAIN/sitemap.xml
+Sitemap: https://a-thiyagarajan.github.io/PixelKit/sitemap.xml
