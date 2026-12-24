@@ -185,7 +185,7 @@ Release review date: 2026-12-24.
 
 ### Deployment preparation and exact steps
 
-The initial commit triggered [GitHub Actions run #1](https://github.com/A-Thiyagarajan/PixelKit/actions/runs/51540330700), which failed because Pages was not enabled. After Pages was enabled, run #3 succeeded at commit `4aa2370`; the deployment environment returned `https://a-thiyagarajan.github.io/PixelKit/`, and the public page returned HTTP 200. A metadata update is being committed to use this verified URL.
+The initial commit triggered [GitHub Actions run #1](https://github.com/A-Thiyagarajan/PixelKit/actions/runs/51540330700), which failed because Pages was not enabled. After Pages was enabled, [run #4](https://github.com/A-Thiyagarajan/PixelKit/actions/runs/51541888233) succeeded at commit `f98a790`. The deployment environment URL is `https://a-thiyagarajan.github.io/PixelKit/`. The live homepage, `robots.txt`, sitemap, and favicon returned HTTP 200; the canonical and Open Graph URLs match the deployed URL.
 
 Before release:
 
@@ -206,7 +206,7 @@ git push origin main
 4. In GitHub repository settings, set **Pages → Build and deployment → Source → GitHub Actions**.
 5. Confirm the `Deploy PixelKit to GitHub Pages` workflow succeeds. The workflow uploads `dist` and deploys it to Pages. Check the published home page, `/#tools` refresh, one image download in each target browser, the 404 page, and the canonical/robots/sitemap URLs.
 
-The latest successful deployment before the metadata update was run #3. The follow-up commit redeploys the URL-aligned metadata.
+Run #4 deployed the URL-aligned metadata. A documentation-only follow-up commit will trigger the same Pages workflow again.
 
 ### Release assessment
 

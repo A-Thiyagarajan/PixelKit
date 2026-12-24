@@ -64,7 +64,7 @@ Final suite: **55 passed, 0 failed, 0 skipped**: 18 test cases across Chromium, 
 | Visual edge cases | PASS (tested cases) | Sampled watermark top/middle/bottom, meme top/bottom caption regions, transparent rounded-PNG edge/center alpha, rotation 0° and ±180°, 9:16 and 16:9 crop outputs, and all four social preset dimensions. This is focused automated visual-data verification, not exhaustive human review of every value. |
 | Automated accessibility | PASS | axe WCAG 2.1 A/AA home in both themes and compressor in Chromium, Firefox, WebKit. |
 | SEO metadata | PASS for GitHub Pages | Canonical and Open Graph URLs, `robots.txt`, and `sitemap.xml` use the verified deployed URL `https://a-thiyagarajan.github.io/PixelKit/`. No custom domain is configured. |
-| GitHub Pages base and routing | PASS | [Actions run #3](https://github.com/A-Thiyagarajan/PixelKit/actions/runs/51541241327) deployed successfully at commit `4aa2370`. The deployment environment URL is `https://a-thiyagarajan.github.io/PixelKit/`; HTTP GET returned 200. |
+| GitHub Pages base and routing | PASS | [Actions run #4](https://github.com/A-Thiyagarajan/PixelKit/actions/runs/51541888233) deployed successfully at commit `f98a790`. The deployment environment URL is `https://a-thiyagarajan.github.io/PixelKit/`; homepage, robots, sitemap, and favicon returned HTTP 200. |
 | Production assets | PASS | Final build: main JS 292.48 kB / 89.13 kB gzip; CSS 48.07 kB / 9.80 kB gzip; lazy JSZip chunk 95.85 kB / 28.45 kB gzip. Hero image is 179,084-byte WebP. No localhost/loopback in built JS/CSS. |
 | Performance and memory | PARTIAL | 1.2–28.8 MB images processed in each engine; 757–7,711 ms depending on size/browser. No browser memory instrumentation or production Core Web Vitals. |
 | Build and security | PASS | Final Pages-configured production build passed (JS 292.48 kB / 89.13 kB gzip; CSS 48.07 kB / 9.80 kB gzip; lazy JSZip 95.85 kB / 28.45 kB gzip); final `npm audit` found 0 vulnerabilities. |
@@ -77,4 +77,4 @@ Final suite: **55 passed, 0 failed, 0 skipped**: 18 test cases across Chromium, 
 
 Exact Git commands, deployment checks, limitations, and release assessment are in the Phase 3 section of [PIXELKIT_AUDIT_REPORT.md](./PIXELKIT_AUDIT_REPORT.md).
 
-**Release assessment: DEPLOYED.** GitHub Pages run #3 succeeded and the published home page returns HTTP 200. SEO URLs are aligned to the verified GitHub Pages URL. Firefox WebP, final regression, visual checks, build, and audit passed with the noted Firefox profile condition; AVIF remains unsupported by the tested WebKit build.
+**Release assessment: DEPLOYED.** GitHub Pages run #4 succeeded and the published home page returns HTTP 200. SEO URLs are aligned to the verified GitHub Pages URL. Firefox WebP, final regression, visual checks, build, and audit passed with the noted Firefox profile condition; AVIF remains unsupported by the tested WebKit build.
