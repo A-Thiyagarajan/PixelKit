@@ -185,7 +185,9 @@ Release review date: 2026-12-24.
 
 ### Deployment preparation and exact steps
 
-The workflow is ready but has not been pushed or deployed. Before release:
+The release commit was pushed to `main` as `1599065` and triggered [GitHub Actions run #1](https://github.com/A-Thiyagarajan/PixelKit/actions/runs/51540330700). Its build job passed, but `actions/deploy-pages@v4` failed. The public Pages API currently returns 404 for this repository, indicating that the Pages site/source has not been configured. Enable **Settings → Pages → Build and deployment → Source → GitHub Actions**, then rerun the workflow. No successful deployment is confirmed.
+
+Before release:
 
 1. Supply the final HTTPS production URL, then replace all `YOUR_PRODUCTION_DOMAIN` placeholders in `index.html`, `public/robots.txt`, `public/sitemap.xml`, and any other production-domain references. Re-run build and checks.
 2. Review the pending changes, then run:
@@ -204,8 +206,8 @@ git push origin main
 4. In GitHub repository settings, set **Pages → Build and deployment → Source → GitHub Actions**.
 5. Confirm the `Deploy PixelKit to GitHub Pages` workflow succeeds. The workflow uploads `dist` and deploys it to Pages. Check the published home page, `/#tools` refresh, one image download in each target browser, the 404 page, and the canonical/robots/sitemap URLs.
 
-No Git push or deployment was performed.
+The commit was pushed. The first deployment attempt failed because the repository Pages site/source is not configured; no live deployment was confirmed.
 
 ### Release assessment
 
-**NOT READY for public release yet.** Final regression, headed Firefox WebP save under a save-file profile, visual edge checks, build, and audit pass. The final production URL is still missing, so canonical/OG/robots/sitemap placeholders cannot be resolved. AVIF is only partially supported across the tested engines. No push or deployment was performed.
+**NOT READY for public release yet.** Final regression, headed Firefox WebP save under a save-file profile, visual edge checks, local build, and audit pass. The GitHub Actions build passed, but deployment failed because the repository Pages site/source is not configured. The final production URL is still missing, so canonical/OG/robots/sitemap placeholders cannot be resolved. AVIF is only partially supported across the tested engines.

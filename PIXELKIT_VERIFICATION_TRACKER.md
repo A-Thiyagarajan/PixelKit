@@ -64,17 +64,17 @@ Final suite: **55 passed, 0 failed, 0 skipped**: 18 test cases across Chromium, 
 | Visual edge cases | PASS (tested cases) | Sampled watermark top/middle/bottom, meme top/bottom caption regions, transparent rounded-PNG edge/center alpha, rotation 0° and ±180°, 9:16 and 16:9 crop outputs, and all four social preset dimensions. This is focused automated visual-data verification, not exhaustive human review of every value. |
 | Automated accessibility | PASS | axe WCAG 2.1 A/AA home in both themes and compressor in Chromium, Firefox, WebKit. |
 | SEO metadata | PARTIAL / BLOCKED | Title, description, favicon, manifest, Open Graph, canonical, robots, sitemap, and custom 404 exist. Final URL was requested but has not been supplied; `YOUR_PRODUCTION_DOMAIN` placeholders remain. |
-| GitHub Pages base and routing | PASS | Build with `/PixelKit/` base; simulated static hosting verified asset loads, hash route refresh, and custom 404 return link. No push/deploy performed. |
+| GitHub Pages base and routing | PARTIAL / BLOCKED | Static `/PixelKit/` simulation passed. Commit `1599065` was pushed; [Actions run #1](https://github.com/A-Thiyagarajan/PixelKit/actions/runs/51540330700) built successfully but deploy failed. GitHub Pages API returned 404, indicating Pages/source setup is needed. No live deployment confirmed. |
 | Production assets | PASS | Main JS 292.48 kB / 89.13 kB gzip; CSS 48.02 kB / 9.78 kB gzip; lazy JSZip chunk 95.85 kB / 28.45 kB gzip. Hero image is 179,084-byte WebP. No localhost/loopback in built JS/CSS. |
 | Performance and memory | PARTIAL | 1.2–28.8 MB images processed in each engine; 757–7,711 ms depending on size/browser. No browser memory instrumentation or production Core Web Vitals. |
 | Build and security | PASS | Final Pages-configured production build passed (JS 292.48 kB / 89.13 kB gzip; CSS 48.04 kB / 9.79 kB gzip; lazy JSZip 95.85 kB / 28.45 kB gzip); final `npm audit` found 0 vulnerabilities. |
 
 ### Deployment configuration
 
-- `.github/workflows/pages.yml` deploys `dist` on pushes to `main` and manual dispatch. Enable GitHub Pages with **GitHub Actions** as the source.
+- `.github/workflows/pages.yml` deploys `dist` on pushes to `main` and manual dispatch. Enable GitHub Pages with **GitHub Actions** as the source; the first attempt's build passed but deploy failed while the Pages API returned 404.
 - Vite uses the repository-name path extracted from `GITHUB_REPOSITORY` in GitHub Actions; local builds use `/`.
 - Provide the final production URL and replace placeholders before indexing. The headed Firefox WebP download is now verified under a save-file profile; rerun `npm ci`, `npm test`, `npm run build`, and `npm audit` after URL configuration changes.
 
 Exact Git commands, deployment checks, limitations, and release assessment are in the Phase 3 section of [PIXELKIT_AUDIT_REPORT.md](./PIXELKIT_AUDIT_REPORT.md).
 
-**Release assessment: NOT READY for public release** while the production URL is missing and SEO placeholders remain. Firefox WebP, final regression, visual checks, build, and audit passed with the noted Firefox profile condition and WebKit AVIF limitation. No push or deployment was performed.
+**Release assessment: NOT READY for public release** while Pages is unconfigured and the production URL is missing. Firefox WebP, final regression, visual checks, build, and audit passed with the noted Firefox profile condition and WebKit AVIF limitation. A push was made, but no successful deployment is confirmed.
